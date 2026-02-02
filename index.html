@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Román & Marilu</title>
+
+<style>
+body,html{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+color:white;
+}
+
+/* FONDO CON MOVIMIENTO SUAVE */
+.container{
+background:url('https://i.postimg.cc/ydVyXmZ0/IMG-20251122-WA0140.jpg') no-repeat center center/cover;
+min-height:100vh;
+padding:30px 0;
+animation:fondoLento 30s ease-in-out infinite alternate;
+}
+
+@keyframes fondoLento{
+  from{
+    background-size:100%;
+    background-position:center;
+  }
+  to{
+    background-size:112%;
+    background-position:center top;
+  }
+}
+
+/* CONTENIDO FLOTANTE */
+.overlay{
+background:rgba(0,0,0,0.65);
+width:90%;
+max-width:420px;
+margin:auto;
+padding:25px;
+border-radius:20px;
+text-align:center;
+animation:aparecer 1.5s ease-out, flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+  100%{ transform:translateY(0); }
+}
+
+@keyframes aparecer{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.counter{
+background:#111;
+padding:15px;
+border-radius:40px;
+margin:20px 0;
+}
+
+.reason{
+background:#111;
+padding:12px;
+border-radius:12px;
+margin:10px 0;
+font-size:14px;
+}
+
+.final{
+margin-top:30px;
+padding:20px;
+background:#111;
+border-radius:20px;
+}
+
+button{
+background:#ff4d6d;
+border:none;
+padding:12px 20px;
+border-radius:20px;
+color:white;
+font-size:15px;
+margin:8px 0;
+width:100%;
+}
+
+.heart{
+font-size:40px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.2);}
+}
+
+/* VIDEO PEQUEÑO Y RESPONSIVE */
+.video-container{
+margin-top:15px;
+}
+
+video{
+width:100%;
+max-width:280px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(255,77,109,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="overlay">
+
+<h1>Román ❤️ Marilu</h1>
+<p>Una Historia de Amor Infinito</p>
+
+<div class="counter">
+<p>Juntos desde hace</p>
+<h2 id="days"></h2>
+<p>días ❤️</p>
+</div>
+
+<h2>🎵 Nuestra Canción</h2>
+<p><strong>Adventure of a Lifetime</strong></p>
+
+<div class="video-container">
+  <video controls loop muted playsinline>
+    <source src="Adventure Of A Lifetime.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+  </video>
+</div>
+
+<h2 style="margin-top:25px;">Razones por las que te amo</h2>
+
+<div class="reason">❤️ Tu sonrisa ilumina mis días</div>
+<div class="reason">❤️ Por cómo me apoyas en cada locura</div>
+<div class="reason">❤️ Por tus abrazos que me hacen sentir en casa</div>
+<div class="reason">❤️ Por bailar conmigo y sentir esa conexión</div>
+<div class="reason">❤️ Por entenderme con solo una mirada</div>
+
+<div class="final">
+  <div class="heart">💘</div>
+  <h2>¿Quieres ser mi San Valentín?</h2>
+
+  <button onclick="respuesta()">1. Mil veces sí</button>
+  <button onclick="respuesta()">2. Obvio, me muero de la emoción</button>
+  <button onclick="respuesta()">3. Sí con final feliz</button>
+
+  <p id="msg" style="margin-top:15px;font-weight:bold;"></p>
+</div>
+
+</div>
+</div>
+
+<script>
+const startDate = new Date("2023-10-28");
+const today = new Date();
+const diffDays = Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("days").innerText = diffDays;
+
+function respuesta(){
+document.getElementById("msg").innerText =
+"Sabía que dirías que SÍ ❤️ Te amo muchísimo Marilu 💞";
+}
+</script>
+
+</body>
+</html>
